@@ -14,14 +14,14 @@ $pdo = db();
 
 $id = (int)($input['id'] ?? 0);
 $nome = trim((string)($input['nome'] ?? ''));
-$email = mb_strtolower(trim((string)($input['email'] ?? '')));
+$usuario = mb_strtolower(trim((string)($input['usuario'] ?? $input['email'] ?? '')));
 $perfil = (string)($input['perfil'] ?? 'colaborador');
 $ativo = !empty($input['ativo']) ? 1 : 0;
 $senha = (string)($input['senha'] ?? '');
 $forcarTroca = !empty($input['forcar_troca_senha']) ? 1 : 0;
 
-if ($nome === '' || $email === '') {
-    jsonResponse(['ok' => false, 'erro' => 'Nome e email sao obrigatorios.'], 422);
+if ($nome === '' || $usuario === '') {
+    jsonResponse(['ok' => false, 'erro' => 'Nome e usuario sao obrigatorios.'], 422);
 }
 if (!in_array($perfil, ['admin', 'colaborador'], true)) {
     jsonResponse(['ok' => false, 'erro' => 'Perfil invalido.'], 422);
@@ -32,7 +32,7 @@ try {
         $params = [
             ':id' => $id,
             ':nome' => $nome,
-            ':email' => $email,
+            ':email' => $usuario,
             ':perfil' => $perfil,
             ':ativo' => $ativo,
             ':forcar' => $forcarTroca,
@@ -59,7 +59,7 @@ try {
             VALUES (:nome, :email, :senha_hash, :perfil, :ativo, :forcar)');
         $stmt->execute([
             ':nome' => $nome,
-            ':email' => $email,
+            ':email' => $usuario,
             ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
             ':perfil' => $perfil,
             ':ativo' => $ativo,
@@ -69,6 +69,6 @@ try {
 
     jsonResponse(['ok' => true]);
 } catch (Throwable $e) {
-    $msg = str_contains(mb_strtolower($e->getMessage()), 'duplicate') ? 'Email ja cadastrado.' : $e->getMessage();
+    $msg = str_contains(mb_strtolower($e->getMessage()), 'duplicate') ? 'Usuario ja cadastrado.' : $e->getMessage();
     jsonResponse(['ok' => false, 'erro' => $msg], 500);
 }

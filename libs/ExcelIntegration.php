@@ -34,8 +34,6 @@ class ExcelIntegration
 
         try {
             $token = $this->obterToken();
-            $arquivo = $this->resolverArquivoPorData((string)$payload['data_movimento'], $token);
-
             $nomeAba = (string)$payload['aba'];
             $dia = (int)$payload['dia'];
             $linha = $dia + 1;
@@ -44,25 +42,83 @@ class ExcelIntegration
             $valores = [[
                 $dia,
                 (float)$payload['dinheiro'],
-                (float)$payload['deposito'],
                 (float)$payload['pix'],
                 (float)$payload['debito'],
-                (float)$payload['credito'],
+                (float)$payload['cartao_credito'],
+                (float)$payload['baixa_credito'],
                 (float)$payload['saida'],
                 (float)$payload['total'],
                 (string)$payload['descricao'],
             ]];
 
             $worksheet = rawurlencode($nomeAba);
-            $url = sprintf(
-                "https://graph.microsoft.com/v1.0/drives/%s/items/%s/workbook/worksheets/%s/range(address='%s')",
-                rawurlencode($arquivo['drive_id']),
-                rawurlencode($arquivo['item_id']),
-                $worksheet,
-                $range
-            );
+            foreach ($this->resolverArquivosPorData((string)$payload['data_movimento'], $token) as $arquivo) {
+                $url = sprintf(
+                    "https://graph.microsoft.com/v1.0/drives/%s/items/%s/workbook/worksheets/%s/range(address='%s')",
+                    rawurlencode($arquivo['drive_id']),
+                    rawurlencode($arquivo['item_id']),
+                    $worksheet,
+                    $range
+                );
 
-            return $this->requestJson('PATCH', $url, ['values' => $valores], $token);
+                $res = $this->requestJson('PATCH', $url, ['values' => $valores], $token);
+                if (!$res['ok']) {
+                    return $res;
+                }
+            }
+
+            return ['ok' => true, 'message' => 'Planilhas atualizadas com sucesso.'];
+        } catch (Throwable $e) {
+            return ['ok' => false, 'message' => $e->getMessage()];
+        }
+    }
+
+    /**
+     * Destaca visualmente a linha do dia quando houver deposito de numerario.
+     */
+    public function marcarDiaComDeposito(string $dataMovimento): array
+    {
+        if (!$this->ativo()) {
+            return [
+                'ok' => true,
+                'message' => 'Integracao Graph inativa: ' . implode(', ', $this->camposFaltando()),
+            ];
+        }
+
+        try {
+            $token = $this->obterToken();
+            $dt = new DateTimeImmutable($dataMovimento);
+            $nomeAba = [
+                1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Marco', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho',
+                7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro',
+            ][(int)$dt->format('n')];
+            $linha = ((int)$dt->format('d')) + 1;
+            $worksheet = rawurlencode($nomeAba);
+            $colunas = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+            foreach ($this->resolverArquivosPorData($dataMovimento, $token) as $arquivo) {
+                foreach ($colunas as $coluna) {
+                    $range = sprintf('%s%d:%s%d', $coluna, $linha, $coluna, $linha);
+                    $url = sprintf(
+                        "https://graph.microsoft.com/v1.0/drives/%s/items/%s/workbook/worksheets/%s/range(address='%s')/format/fill",
+                        rawurlencode($arquivo['drive_id']),
+                        rawurlencode($arquivo['item_id']),
+                        $worksheet,
+                        $range
+                    );
+
+                    $res = $this->requestJson('PATCH', $url, ['color' => '#FFF200'], $token);
+                    if (!$res['ok']) {
+                        $res['message'] = sprintf('Falha ao marcar a celula %s!%s: %s', $nomeAba, $range, $res['message'] ?? 'erro desconhecido');
+                        return $res;
+                    }
+                }
+            }
+
+            return [
+                'ok' => true,
+                'message' => sprintf('Linha %d (%s!A%d:H%d) marcada nas planilhas.', $linha, $nomeAba, $linha, $linha),
+            ];
         } catch (Throwable $e) {
             return ['ok' => false, 'message' => $e->getMessage()];
         }
@@ -169,6 +225,59 @@ class ExcelIntegration
         }
 
         throw new RuntimeException("Arquivo {$target} nao encontrado na pasta compartilhada.");
+    }
+
+    private function resolverArquivosPorData(string $dataMovimento, string $token): array
+    {
+        if (GRAPH_DRIVE_ID !== '' && GRAPH_FILE_ITEM_ID !== '') {
+            return [$this->resolverArquivoPorData($dataMovimento, $token)];
+        }
+
+        $ctx = $this->resolverShareLink($token);
+        if (!$ctx['is_folder']) {
+            return [$this->resolverArquivoPorData($dataMovimento, $token)];
+        }
+
+        $ano = (new DateTimeImmutable($dataMovimento))->format('Y');
+        $nomes = [
+            GRAPH_FILE_PREFIX . $ano . GRAPH_FILE_EXTENSION,
+            GRAPH_FILE_PREFIX . $ano . ' - Administradores' . GRAPH_FILE_EXTENSION,
+        ];
+        $url = sprintf(
+            'https://graph.microsoft.com/v1.0/drives/%s/items/%s/children?$select=id,name',
+            rawurlencode($ctx['drive_id']),
+            rawurlencode($ctx['item_id'])
+        );
+
+        $res = $this->requestJson('GET', $url, null, $token);
+        if (!$res['ok']) {
+            throw new RuntimeException('Falha ao listar arquivos da pasta compartilhada: ' . $res['message']);
+        }
+
+        $itens = $res['data']['value'] ?? [];
+        $arquivos = [];
+        foreach ($nomes as $target) {
+            $encontrado = null;
+            foreach ($itens as $item) {
+                if (strcasecmp((string)$item['name'], $target) === 0) {
+                    $encontrado = [
+                        'drive_id' => $ctx['drive_id'],
+                        'item_id' => (string)$item['id'],
+                        'source' => 'share-folder',
+                        'name' => (string)$item['name'],
+                    ];
+                    break;
+                }
+            }
+
+            if ($encontrado === null) {
+                throw new RuntimeException("Arquivo {$target} nao encontrado na pasta compartilhada.");
+            }
+
+            $arquivos[] = $encontrado;
+        }
+
+        return $arquivos;
     }
 
     private function resolverShareLink(string $token): array

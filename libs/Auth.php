@@ -32,13 +32,13 @@ final class Auth
         ];
     }
 
-    public static function login(string $email, string $senha): array
+    public static function login(string $usuario, string $senha): array
     {
         self::boot();
 
         $pdo = db();
         $stmt = $pdo->prepare('SELECT * FROM usuarios WHERE email = :email LIMIT 1');
-        $stmt->execute([':email' => mb_strtolower(trim($email))]);
+        $stmt->execute([':email' => mb_strtolower(trim($usuario))]);
         $user = $stmt->fetch();
 
         if (!$user) {

@@ -32,7 +32,7 @@ function cfg(string $key, string $default, array $localConfig): string
 define('APP_NAME', 'Sistema de Gestao Financeira - IP Cursos');
 
 // Banco de dados
-define('DB_HOST', cfg('DB_HOST', '127.0.0.1', $localConfig));
+define('DB_HOST', cfg('DB_HOST', 'localhost', $localConfig));
 define('DB_NAME', cfg('DB_NAME', 'ip_cursos_financeiro', $localConfig));
 define('DB_USER', cfg('DB_USER', 'root', $localConfig));
 define('DB_PASS', cfg('DB_PASS', '', $localConfig));
@@ -63,6 +63,8 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+    $pdo->exec("SET time_zone = '-03:00'");
 
     return $pdo;
 }
+

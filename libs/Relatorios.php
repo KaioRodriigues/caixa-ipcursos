@@ -22,7 +22,8 @@ function relatorioNormalizarFiltros(array $input): array
     $naturzasValidas = ['todos', 'entrada', 'saida'];
     $formasValidas = ['todas', 'Pix', 'Dinheiro', 'Debito', 'Credito', 'Deposito'];
     $parceladoValido = ['todos', 'parcelado', 'avista'];
-    $graficosValidos = ['entradas_saidas', 'saldo', 'formas_entrada', 'colaborador_entradas', 'evolucao_diaria', 'evolucao_mensal'];
+    $exibicaoCreditoValida = ['baixa_credito', 'venda_total', 'vendas_parcelas'];
+    $graficosValidos = ['entradas_saidas', 'saldo', 'formas_entrada', 'colaborador_entradas', 'saidas_setor', 'saidas_categoria', 'evolucao_diaria', 'evolucao_mensal'];
     $agrupamentosValidos = ['dia', 'mes', 'ano'];
 
     $natureza = (string)($input['natureza'] ?? 'todos');
@@ -38,6 +39,11 @@ function relatorioNormalizarFiltros(array $input): array
     $parcelado = (string)($input['parcelado'] ?? 'todos');
     if (!in_array($parcelado, $parceladoValido, true)) {
         $parcelado = 'todos';
+    }
+
+    $exibicaoCredito = (string)($input['exibicao_credito'] ?? 'baixa_credito');
+    if (!in_array($exibicaoCredito, $exibicaoCreditoValida, true)) {
+        $exibicaoCredito = 'baixa_credito';
     }
 
     $tipoGrafico = (string)($input['tipo_grafico'] ?? 'entradas_saidas');
@@ -70,7 +76,12 @@ function relatorioNormalizarFiltros(array $input): array
         'forma_pagamento' => $forma,
         'categoria' => trim((string)($input['categoria'] ?? '')),
         'tipo_item' => trim((string)($input['tipo_item'] ?? '')),
+        'setor_id' => max(0, (int)($input['setor_id'] ?? 0)),
+        'categoria_saida_id' => max(0, (int)($input['categoria_saida_id'] ?? 0)),
+        'valor_min' => max(0, (float)($input['valor_min'] ?? 0)),
+        'valor_max' => max(0, (float)($input['valor_max'] ?? 0)),
         'parcelado' => $parcelado,
+        'exibicao_credito' => $exibicaoCredito,
         'busca' => trim((string)($input['busca'] ?? '')),
         'tipo_grafico' => $tipoGrafico,
         'grafico_agrupamento' => $graficoAgrupamento,
@@ -80,7 +91,19 @@ function relatorioNormalizarFiltros(array $input): array
     ];
 }
 
-function relatorioBuildWhere(array $filtros, string $alias = ''): array
+function relatorioTipoRegistroCredito(array $filtros): array
+{
+    $modo = (string)($filtros['exibicao_credito'] ?? 'baixa_credito');
+    if ($modo === 'venda_total') {
+        return ['venda_parcelada', 'venda_credito_avista'];
+    }
+    if ($modo === 'vendas_parcelas') {
+        return [];
+    }
+    return ['recebimento_parcela', 'recebimento_credito_avista'];
+}
+
+function relatorioBuildWhere(array $filtros, string $alias = '', bool $aplicarFiltroCredito = true): array
 {
     $prefix = $alias !== '' ? $alias . '.' : '';
     $where = ["{$prefix}data_movimento BETWEEN :data_inicio AND :data_fim"];
@@ -114,6 +137,26 @@ function relatorioBuildWhere(array $filtros, string $alias = ''): array
         $params[':tipo_item'] = $filtros['tipo_item'];
     }
 
+    if ((int)($filtros['setor_id'] ?? 0) > 0) {
+        $where[] = "{$prefix}setor_id = :setor_id";
+        $params[':setor_id'] = (int)$filtros['setor_id'];
+    }
+
+    if ((int)($filtros['categoria_saida_id'] ?? 0) > 0) {
+        $where[] = "{$prefix}categoria_saida_id = :categoria_saida_id";
+        $params[':categoria_saida_id'] = (int)$filtros['categoria_saida_id'];
+    }
+
+    if ((float)($filtros['valor_min'] ?? 0) > 0) {
+        $where[] = "{$prefix}valor >= :valor_min";
+        $params[':valor_min'] = (float)$filtros['valor_min'];
+    }
+
+    if ((float)($filtros['valor_max'] ?? 0) > 0) {
+        $where[] = "{$prefix}valor <= :valor_max";
+        $params[':valor_max'] = (float)$filtros['valor_max'];
+    }
+
     if ($filtros['parcelado'] === 'parcelado') {
         $where[] = "{$prefix}parcelado = 1";
     }
@@ -124,6 +167,23 @@ function relatorioBuildWhere(array $filtros, string $alias = ''): array
     if ($filtros['busca'] !== '') {
         $where[] = "{$prefix}descricao LIKE :busca";
         $params[':busca'] = '%' . $filtros['busca'] . '%';
+    }
+
+    $tiposCredito = $aplicarFiltroCredito ? relatorioTipoRegistroCredito($filtros) : [];
+    if ($tiposCredito !== []) {
+        $tiposSql = [];
+        foreach ($tiposCredito as $indice => $tipoRegistro) {
+            $chave = ':credito_tipo_' . $indice;
+            $tiposSql[] = $chave;
+            $params[$chave] = $tipoRegistro;
+        }
+
+        $where[] = sprintf(
+            "(%sforma_pagamento <> 'Credito' OR %stipo_registro IN (%s))",
+            $prefix,
+            $prefix,
+            implode(', ', $tiposSql)
+        );
     }
 
     return [implode(' AND ', $where), $params];
@@ -164,13 +224,27 @@ function relatorioOptions(): array
         'colaboradores' => $colaboradores,
         'categorias' => $categorias,
         'tipos_item' => $tipos,
+        'setores' => array_map(static function (array $row): array {
+            return [
+                'id' => (int)$row['id'],
+                'nome' => (string)$row['nome'],
+            ];
+        }, $pdo->query("SELECT id, nome FROM setores WHERE ativo = 1 ORDER BY nome ASC")->fetchAll()),
+        'categorias_saida' => array_map(static function (array $row): array {
+            return [
+                'id' => (int)$row['id'],
+                'nome' => (string)$row['nome'],
+                'setor_id' => (int)$row['setor_id'],
+            ];
+        }, $pdo->query("SELECT id, nome, setor_id FROM categorias_saida ORDER BY nome ASC")->fetchAll()),
     ];
 }
 
 function relatorioResumo(array $filtros): array
 {
     $pdo = db();
-    [$where, $params] = relatorioBuildWhere($filtros);
+    [$where, $params] = relatorioBuildWhere($filtros, '', false);
+    [$whereAlias, $paramsAlias] = relatorioBuildWhere($filtros, 'm');
 
     $sql = "SELECT
         COALESCE(SUM(CASE WHEN natureza = 'entrada' THEN valor ELSE 0 END), 0) AS entradas,
@@ -179,8 +253,16 @@ function relatorioResumo(array $filtros): array
         COALESCE(SUM(CASE WHEN natureza = 'entrada' AND forma_pagamento = 'Pix' THEN valor ELSE 0 END), 0) AS pix,
         COALESCE(SUM(CASE WHEN natureza = 'entrada' AND forma_pagamento = 'Dinheiro' THEN valor ELSE 0 END), 0) AS dinheiro,
         COALESCE(SUM(CASE WHEN natureza = 'entrada' AND forma_pagamento = 'Debito' THEN valor ELSE 0 END), 0) AS debito,
-        COALESCE(SUM(CASE WHEN natureza = 'entrada' AND forma_pagamento = 'Credito' THEN valor ELSE 0 END), 0) AS credito,
-        COALESCE(SUM(CASE WHEN natureza = 'entrada' AND forma_pagamento = 'Deposito' THEN valor ELSE 0 END), 0) AS deposito,
+        COALESCE(SUM(CASE
+            WHEN natureza = 'entrada'
+             AND forma_pagamento = 'Credito'
+             AND tipo_registro IN ('venda_parcelada', 'venda_credito_avista', 'padrao')
+            THEN valor ELSE 0 END), 0) AS credito,
+        COALESCE(SUM(CASE
+            WHEN natureza = 'entrada'
+             AND forma_pagamento = 'Credito'
+             AND tipo_registro IN ('recebimento_parcela', 'recebimento_credito_avista')
+            THEN valor ELSE 0 END), 0) AS baixa_credito,
         COALESCE(MAX(CASE WHEN natureza = 'entrada' THEN valor ELSE NULL END), 0) AS maior_entrada,
         COALESCE(MAX(CASE WHEN natureza = 'saida' THEN valor ELSE NULL END), 0) AS maior_saida
         FROM caixa_movimento
@@ -217,6 +299,35 @@ function relatorioResumo(array $filtros): array
     $stmtColab->execute($params);
     $colabMais = $stmtColab->fetch() ?: null;
 
+    $stmtMaiorSaida = $pdo->prepare("SELECT
+        m.valor,
+        m.descricao,
+        m.data_movimento,
+        s.nome AS setor_nome,
+        cs.nome AS categoria_saida_nome
+        FROM caixa_movimento m
+        LEFT JOIN setores s ON s.id = m.setor_id
+        LEFT JOIN categorias_saida cs ON cs.id = m.categoria_saida_id
+        WHERE {$whereAlias}
+          AND m.natureza = 'saida'
+        ORDER BY m.valor DESC, m.data_movimento DESC, m.id DESC
+        LIMIT 1");
+    $stmtMaiorSaida->execute($paramsAlias);
+    $maiorSaidaDetalhe = $stmtMaiorSaida->fetch() ?: null;
+
+    $stmtMaiorSetor = $pdo->prepare("SELECT
+        COALESCE(s.nome, 'Sem setor') AS setor_nome,
+        COALESCE(SUM(m.valor), 0) AS total
+        FROM caixa_movimento m
+        LEFT JOIN setores s ON s.id = m.setor_id
+        WHERE {$whereAlias}
+          AND m.natureza = 'saida'
+        GROUP BY COALESCE(s.nome, 'Sem setor')
+        ORDER BY total DESC, setor_nome ASC
+        LIMIT 1");
+    $stmtMaiorSetor->execute($paramsAlias);
+    $maiorSetor = $stmtMaiorSetor->fetch() ?: null;
+
     $entradas = (float)($base['entradas'] ?? 0);
     $saidas = (float)($base['saidas'] ?? 0);
 
@@ -230,7 +341,7 @@ function relatorioResumo(array $filtros): array
             'dinheiro' => round((float)($base['dinheiro'] ?? 0), 2),
             'debito' => round((float)($base['debito'] ?? 0), 2),
             'credito' => round((float)($base['credito'] ?? 0), 2),
-            'deposito' => round((float)($base['deposito'] ?? 0), 2),
+            'baixa_credito' => round((float)($base['baixa_credito'] ?? 0), 2),
         ],
         'indicadores' => [
             'maior_entrada' => round((float)($base['maior_entrada'] ?? 0), 2),
@@ -246,6 +357,17 @@ function relatorioResumo(array $filtros): array
             'colaborador_mais_lancamentos' => $colabMais ? [
                 'colaborador' => (string)$colabMais['colaborador'],
                 'quantidade' => (int)$colabMais['quantidade'],
+            ] : null,
+            'maior_setor_saida' => $maiorSetor ? [
+                'setor' => (string)$maiorSetor['setor_nome'],
+                'total' => round((float)$maiorSetor['total'], 2),
+            ] : null,
+            'maior_saida_detalhe' => $maiorSaidaDetalhe ? [
+                'valor' => round((float)$maiorSaidaDetalhe['valor'], 2),
+                'descricao' => (string)$maiorSaidaDetalhe['descricao'],
+                'data_movimento' => (string)$maiorSaidaDetalhe['data_movimento'],
+                'setor' => (string)($maiorSaidaDetalhe['setor_nome'] ?? ''),
+                'categoria' => (string)($maiorSaidaDetalhe['categoria_saida_nome'] ?? ''),
             ] : null,
         ],
     ];
@@ -283,7 +405,7 @@ function relatorioResumoColaborador(array $filtros): array
 function relatorioResumoForma(array $filtros): array
 {
     $pdo = db();
-    [$where, $params] = relatorioBuildWhere($filtros);
+    [$where, $params] = relatorioBuildWhere($filtros, '', false);
 
     $stmt = $pdo->prepare("SELECT
         forma_pagamento,
@@ -333,39 +455,133 @@ function relatorioResumoCategoria(array $filtros): array
     }, $stmt->fetchAll());
 }
 
+function relatorioSaidasPorSetor(array $filtros): array
+{
+    $pdo = db();
+    [$where, $params] = relatorioBuildWhere(array_merge($filtros, ['natureza' => 'saida']), 'm');
+
+    $stmt = $pdo->prepare("SELECT
+        COALESCE(s.nome, 'Sem setor') AS setor,
+        COALESCE(SUM(m.valor), 0) AS total,
+        COUNT(*) AS quantidade
+        FROM caixa_movimento m
+        LEFT JOIN setores s ON s.id = m.setor_id
+        WHERE {$where}
+        GROUP BY COALESCE(s.nome, 'Sem setor')
+        ORDER BY total DESC, setor ASC");
+    $stmt->execute($params);
+
+    return array_map(static function (array $row): array {
+        return [
+            'setor' => (string)$row['setor'],
+            'total' => round((float)$row['total'], 2),
+            'quantidade' => (int)$row['quantidade'],
+        ];
+    }, $stmt->fetchAll());
+}
+
+function relatorioSaidasPorCategoria(array $filtros): array
+{
+    $pdo = db();
+    [$where, $params] = relatorioBuildWhere(array_merge($filtros, ['natureza' => 'saida']), 'm');
+
+    $stmt = $pdo->prepare("SELECT
+        COALESCE(cs.nome, m.tipo_item, 'Sem categoria') AS categoria,
+        COALESCE(s.nome, 'Sem setor') AS setor,
+        COALESCE(SUM(m.valor), 0) AS total,
+        COUNT(*) AS quantidade
+        FROM caixa_movimento m
+        LEFT JOIN categorias_saida cs ON cs.id = m.categoria_saida_id
+        LEFT JOIN setores s ON s.id = m.setor_id
+        WHERE {$where}
+        GROUP BY COALESCE(cs.nome, m.tipo_item, 'Sem categoria'), COALESCE(s.nome, 'Sem setor')
+        ORDER BY total DESC, categoria ASC");
+    $stmt->execute($params);
+
+    return array_map(static function (array $row): array {
+        return [
+            'categoria' => (string)$row['categoria'],
+            'setor' => (string)$row['setor'],
+            'total' => round((float)$row['total'], 2),
+            'quantidade' => (int)$row['quantidade'],
+        ];
+    }, $stmt->fetchAll());
+}
+
+function relatorioTopCategoriasSaida(array $filtros, int $limite = 5): array
+{
+    return array_slice(relatorioSaidasPorCategoria($filtros), 0, max(1, $limite));
+}
+
+function relatorioComparativoMensalSaidas(array $filtros): array
+{
+    $pdo = db();
+    [$where, $params] = relatorioBuildWhere(array_merge($filtros, ['natureza' => 'saida']));
+
+    $stmt = $pdo->prepare("SELECT
+        DATE_FORMAT(data_movimento, '%Y-%m-01') AS referencia,
+        COALESCE(SUM(valor), 0) AS total
+        FROM caixa_movimento
+        WHERE {$where}
+        GROUP BY DATE_FORMAT(data_movimento, '%Y-%m-01')
+        ORDER BY referencia ASC");
+    $stmt->execute($params);
+
+    return array_map(static function (array $row): array {
+        return [
+            'referencia' => (string)$row['referencia'],
+            'total' => round((float)$row['total'], 2),
+        ];
+    }, $stmt->fetchAll());
+}
+
 function relatorioDetalhes(array $filtros): array
 {
     $pdo = db();
-    [$where, $params] = relatorioBuildWhere($filtros);
+    [$where, $params] = relatorioBuildWhere($filtros, 'm');
 
-    $countStmt = $pdo->prepare("SELECT COUNT(*) FROM caixa_movimento WHERE {$where}");
+    $countStmt = $pdo->prepare("SELECT COUNT(*) FROM caixa_movimento m WHERE {$where}");
     $countStmt->execute($params);
     $total = (int)$countStmt->fetchColumn();
 
     $offset = ($filtros['pagina'] - 1) * $filtros['limite'];
-    $sql = "SELECT * FROM caixa_movimento
+    $sql = "SELECT
+        m.*,
+        s.nome AS setor_nome,
+        cs.nome AS categoria_saida_nome
+        FROM caixa_movimento m
+        LEFT JOIN setores s ON s.id = m.setor_id
+        LEFT JOIN categorias_saida cs ON cs.id = m.categoria_saida_id
         WHERE {$where}
-        ORDER BY data_movimento DESC, id DESC
+        ORDER BY m.data_movimento DESC, m.id DESC
         LIMIT {$filtros['limite']} OFFSET {$offset}";
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
 
     $rows = array_map(static function (array $row): array {
+        $tipoExibicao = (string)$row['tipo_item'];
+        if (($row['natureza'] ?? '') === 'saida' && !empty($row['setor_nome']) && !empty($row['categoria_saida_nome'])) {
+            $tipoExibicao = (string)$row['setor_nome'] . ' (' . (string)$row['categoria_saida_nome'] . ')';
+        }
         return [
             'id' => (int)$row['id'],
             'data_movimento' => (string)$row['data_movimento'],
             'natureza' => (string)$row['natureza'],
             'tipo_categoria' => (string)$row['tipo_categoria'],
             'tipo_item' => (string)$row['tipo_item'],
+            'tipo_exibicao' => $tipoExibicao,
             'descricao' => (string)$row['descricao'],
             'valor' => round((float)$row['valor'], 2),
             'forma_pagamento' => (string)$row['forma_pagamento'],
+            'tipo_registro' => (string)$row['tipo_registro'],
             'parcelado' => (int)$row['parcelado'] === 1,
             'parcela_label' => ((int)$row['parcelado'] === 1 ? ((int)$row['parcela_atual'] . '/' . (int)$row['total_parcelas']) : 'A vista'),
             'parcela_atual' => (int)$row['parcela_atual'],
             'total_parcelas' => (int)$row['total_parcelas'],
             'colaborador' => (string)$row['colaborador'],
             'data_criacao' => (string)$row['data_criacao'],
+            'setor_nome' => (string)($row['setor_nome'] ?? ''),
+            'categoria_saida_nome' => (string)($row['categoria_saida_nome'] ?? ''),
         ];
     }, $stmt->fetchAll());
 
@@ -490,6 +706,50 @@ function relatorioGrafico(array $filtros): array
         ];
     }
 
+    if ($tipo === 'saidas_setor') {
+        [$where, $params] = relatorioBuildWhere(array_merge($filtros, ['natureza' => 'saida']), 'm');
+        $stmt = $pdo->prepare("SELECT
+            COALESCE(s.nome, 'Sem setor') AS label,
+            COALESCE(SUM(m.valor), 0) AS total
+            FROM caixa_movimento m
+            LEFT JOIN setores s ON s.id = m.setor_id
+            WHERE {$where}
+            GROUP BY COALESCE(s.nome, 'Sem setor')
+            ORDER BY total DESC, label ASC");
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+        return [
+            'chart_type' => 'bar',
+            'labels' => array_map(static fn(array $r): string => (string)$r['label'], $rows),
+            'series' => [
+                'label' => 'Saidas por setor',
+                'data' => array_map(static fn(array $r): float => round((float)$r['total'], 2), $rows),
+            ],
+        ];
+    }
+
+    if ($tipo === 'saidas_categoria') {
+        [$where, $params] = relatorioBuildWhere(array_merge($filtros, ['natureza' => 'saida']), 'm');
+        $stmt = $pdo->prepare("SELECT
+            COALESCE(cs.nome, m.tipo_item, 'Sem categoria') AS label,
+            COALESCE(SUM(m.valor), 0) AS total
+            FROM caixa_movimento m
+            LEFT JOIN categorias_saida cs ON cs.id = m.categoria_saida_id
+            WHERE {$where}
+            GROUP BY COALESCE(cs.nome, m.tipo_item, 'Sem categoria')
+            ORDER BY total DESC, label ASC");
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+        return [
+            'chart_type' => 'bar',
+            'labels' => array_map(static fn(array $r): string => (string)$r['label'], $rows),
+            'series' => [
+                'label' => 'Saidas por categoria',
+                'data' => array_map(static fn(array $r): float => round((float)$r['total'], 2), $rows),
+            ],
+        ];
+    }
+
     $series = relatorioGraficoSeriesPorPeriodo($filtros, $agrupamento);
 
     return [
@@ -512,6 +772,10 @@ function relatorioFinanceiroCompleto(array $input): array
         'resumo_colaborador' => relatorioResumoColaborador($filtros),
         'resumo_forma' => relatorioResumoForma($filtros),
         'resumo_categoria' => relatorioResumoCategoria($filtros),
+        'saidas_por_setor' => relatorioSaidasPorSetor($filtros),
+        'saidas_por_categoria' => relatorioSaidasPorCategoria($filtros),
+        'top_categorias_saida' => relatorioTopCategoriasSaida($filtros),
+        'comparativo_mensal_saidas' => relatorioComparativoMensalSaidas($filtros),
         'detalhes' => relatorioDetalhes($filtros),
     ];
 }

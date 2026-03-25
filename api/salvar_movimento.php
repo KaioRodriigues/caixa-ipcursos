@@ -20,6 +20,8 @@ try {
         jsonResponse(['ok' => false, 'erros' => $erros], 422);
     }
 
+    validarAcessoMovimentoAdministrativo($input, $user);
+
     $datas = salvarMovimento($input, (string)$user['nome']);
 
     jsonResponse([
@@ -27,6 +29,8 @@ try {
         'mensagem' => 'Movimento salvo com sucesso.',
         'datas_sincronizadas' => $datas,
     ]);
+} catch (InvalidArgumentException $e) {
+    jsonResponse(['ok' => false, 'erro' => $e->getMessage()], 422);
 } catch (Throwable $e) {
     jsonResponse(['ok' => false, 'erro' => $e->getMessage()], 500);
 }

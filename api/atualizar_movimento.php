@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(['ok' => false, 'erro' => 'Metodo nao permitido.'], 405);
 }
 
-currentUserOrFail();
+$user = currentUserOrFail();
 
 try {
     $input = getJsonInput();
@@ -20,7 +20,12 @@ try {
         jsonResponse(['ok' => false, 'erro' => 'ID do movimento invalido.'], 422);
     }
 
-    $datas = atualizarMovimentoPorId($id, $input);
+    $movimentoAtual = buscarMovimentoPorId($id);
+    if ($movimentoAtual) {
+        validarAcessoExclusaoMovimentoAdministrativo($movimentoAtual, $user);
+    }
+    validarAcessoMovimentoAdministrativo($input, $user);
+    $datas = atualizarMovimentoPorId($id, $input, $user);
 
     jsonResponse([
         'ok' => true,

@@ -1,0 +1,605 @@
+18/03/2026, 18:55                                                   Relatorio Financeiro
+
+Relatorio Financeiro - IP Cursos                                     SALDO
+
+ Periodo: 01/01/2026 ate 31/01/2026                                  R$ 15.998,57
+ Emitido por: Kaio Rodrigues Borges em 18/03/2026, 18:55:09
+
+            Colaborador: Todos
+            Natureza: todos
+            Credito: venda_total
+            Forma: todas
+            Categoria: todas
+            Tipo: todos
+            Parcelado: todos
+            Busca: -
+
+ENTRADAS                         SAIDAS                                                                  LANCAMENTOS
+
+R$ 18.236,00                     R$ 2.237,43                                                             170
+
+Entradas por Forma               DINHEIRO                DEBITO                    CREDITO               DEPOSITO
+
+   PIX                           R$ 2.888,00             R$ 500,00                 R$ 1.222,00           R$ 0,00
+
+  R$ 13.626,00
+
+Tabela Detalhada
+
+Data         Natureza Categoria  Tipo         Descricao             Valor  Forma Parcelado Parcela Colaborador           Criado em
+                                 Mensalidade  Soraia                                                                     18/03/2026
+31/01/2026 entrada Mensalidade                                      R$ 120,00 Pix         Nao   A vista  Kaio Rodrigues  18:33
+                                                                                                         Borges          18/03/2026
+                                                                                                                         18:33
+31/01/2026 entrada Mensalidade Mensalidade Raiane                   R$ 130,00 Dinheiro Nao      A vista  Kaio Rodrigues  18/03/2026
+                                                                                                         Borges          18:33
+
+30/01/2026 entrada Matricula     Matricula    Nathiely              R$ 50,00 Pix          Nao   A vista  Kaio Rodrigues                         1/13
+                                                                                                         Borges
+
+about:blank
+18/03/2026, 18:55                                                    Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao        Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Geovana
+30/01/2026 entrada Mensalidade                                       R$ 100,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:33
+
+30/01/2026 entrada Matricula           Matricula    Adrielle         R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:32
+
+30/01/2026 entrada Matricula           Matricula    Daniel           R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:32
+
+30/01/2026 entrada Matricula           Matricula    Sthefane         R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:32
+
+30/01/2026 entrada Mensalidade Mensalidade Raica                     R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:32
+
+30/01/2026 entrada Mensalidade Mensalidade Patricia                  R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:32
+
+30/01/2026 entrada Mensalidade Mensalidade Marinês                   R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:32
+
+30/01/2026 entrada Mensalidade Mensalidade Icaro                     R$ 200,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:31
+
+29/01/2026 saida   Saida               Saida        Compra de Gesso  R$ 20,00 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:27
+
+29/01/2026 entrada Matricula           Matricula    Maiane           R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:27
+
+29/01/2026 entrada Matricula           Matricula    Beatriz          R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:27
+
+29/01/2026 entrada Mensalidade Mensalidade Juliana                   R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:27
+
+28/01/2026 entrada Mensalidade Mensalidade Ingrid                    R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:21
+
+28/01/2026 entrada Mensalidade Mensalidade Clara                     R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:21
+
+28/01/2026 entrada Mensalidade Mensalidade Talide                    R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                         Borges           18:21
+
+about:blank                                                                                                                                      2/13
+18/03/2026, 18:55                                                                  Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                      Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Deisiane
+28/01/2026 entrada Mensalidade                                                     R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:21
+
+28/01/2026 entrada Mensalidade Mensalidade Dermison                                R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:20
+
+28/01/2026 entrada Mensalidade Mensalidade Manuela                                 R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:20
+
+27/01/2026 entrada Mensalidade Mensalidade Mabel                                   R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:19
+
+27/01/2026 saida   Saida               Saida        Compra de Tinta                R$ 70,00 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:19
+
+27/01/2026 entrada Mensalidade Mensalidade Alerrandro                              R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:18
+
+27/01/2026 entrada Mensalidade Mensalidade Vanderneia                              R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:18
+
+27/01/2026 entrada Mensalidade Mensalidade Luna                                    R$ 120,00 Debito Nao       A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:18
+
+26/01/2026 saida   Saida               Saida        Compra de Material de Limpeza  R$ 58,49 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:17
+
+26/01/2026 saida   Saida               Saida        Compra de Café                 R$ 27,80 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:16
+
+26/01/2026 saida   Saida               Saida        Compra de 2 Varão de Cortina   R$ 40,00 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:16
+
+26/01/2026 entrada Cancelamento Cancelamento Felipe Rocha                          R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:15
+
+26/01/2026 entrada Matricula           Matricula    Taciane                        R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:15
+
+26/01/2026 entrada Matricula           Matricula    Raiane                         R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:14
+
+26/01/2026 entrada Matricula           Matricula    Ysla                           R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:14
+
+about:blank                                                                                                                                                    3/13
+18/03/2026, 18:55                                                            Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                Valor  Forma          Parcelado Parcela Colaborador    Criado em
+                                       Matricula
+26/01/2026 entrada Matricula           Mensalidade  Marina                   R$ 50,00 Pix          Nao     A vista  Kaio Rodrigues  18/03/2026
+                                       Mensalidade                                                                  Borges          18:14
+                                       Mensalidade
+26/01/2026 entrada Mensalidade         Mensalidade  Sandy                    R$ 130,00 Pix         Nao     A vista  Kaio Rodrigues  18/03/2026
+                                       Saida                                                                        Borges          18:12
+                                       Matricula
+26/01/2026 entrada Mensalidade         Mensalidade  Camile                   R$ 130,00 Pix         Nao     A vista  Kaio Rodrigues  18/03/2026
+                                       Mensalidade                                                                  Borges          18:12
+                                       Saida
+26/01/2026 entrada Mensalidade         Saida        Eliandro                 R$ 130,00 Dinheiro Nao        A vista  Kaio Rodrigues  18/03/2026
+                                       Saida                                                                        Borges          18:11
+                                       Saida
+26/01/2026 entrada Mensalidade         Saida        Raiana                   R$ 130,00 Pix         Nao     A vista  Kaio Rodrigues  18/03/2026
+                                       Mensalidade                                                                  Borges          18:11
+
+24/01/2026 saida   Saida                            Compra de Chip Vivo      R$ 27,00 Dinheiro Nao         A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:08
+
+24/01/2026 entrada Matricula                        Clarice                  R$ 50,00 Pix          Nao     A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:08
+
+24/01/2026 entrada Mensalidade                      Luiz Fernando            R$ 130,00 Pix         Nao     A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:08
+
+23/01/2026 entrada Mensalidade                      Icaro                    R$ 120,00 Pix         Nao     A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:07
+
+23/01/2026 saida   Saida                            Compra de Chave Allen    R$ 8,00 Dinheiro Nao          A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:07
+
+22/01/2026 saida   Saida                            Compra de Papel Opaline  R$ 52,20 Dinheiro Nao         A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:06
+
+22/01/2026 saida   Saida                            Caixa de A4 (10 Remas)   R$ 279,90 Dinheiro Nao        A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:06
+
+22/01/2026 saida   Saida                            Copos Descartaveis       R$ 106,90 Dinheiro Nao        A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:06
+
+22/01/2026 saida   Saida                            Manuntenção de Ar-Condicionado R$ 150,00 Dinheiro Nao  A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:05
+
+22/01/2026 entrada Mensalidade                      Mariana                  R$ 130,00 Pix         Nao     A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                    Borges          18:05
+
+about:blank                                                                                                                                                4/13
+18/03/2026, 18:55                                                                  Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                      Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Alice
+22/01/2026 entrada Mensalidade         Mensalidade  Sheila                         R$ 240,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                       Mensalidade  Mateus Sena                                                        Borges           18:05
+                                       Saida        Manutenção de Ar-condicionado
+22/01/2026 entrada Mensalidade         Mensalidade  Breno                          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                       Mensalidade  Deillayne                                                          Borges           18:05
+                                       Mensalidade  Deillayne
+22/01/2026 entrada Mensalidade         Mensalidade  Maria Luiza                    R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                       Mensalidade  Brenda                                                             Borges           18:04
+                                       Mensalidade  Juliana
+21/01/2026 saida   Saida               Mensalidade  Liliane                        R$ 150,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                       Mensalidade  Jose Mateus                                                        Borges           18:03
+                                       Mensalidade  Kemilly
+21/01/2026 entrada Mensalidade         Mensalidade  Luana                          R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                       Mensalidade  Ana Vitoria                                                        Borges           18:03
+
+21/01/2026 entrada Mensalidade                                                     R$ 40,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:02
+
+21/01/2026 entrada Mensalidade                                                     R$ 90,00 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:02
+
+21/01/2026 entrada Mensalidade                                                     R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:02
+
+21/01/2026 entrada Mensalidade                                                     R$ 240,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:02
+
+21/01/2026 entrada Mensalidade                                                     R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:02
+
+21/01/2026 entrada Mensalidade                                                     R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:01
+
+21/01/2026 entrada Mensalidade                                                     R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           18:01
+
+21/01/2026 entrada Mensalidade                                                     R$ 274,00 Credito Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           17:52
+
+20/01/2026 entrada Mensalidade                                                     R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           17:47
+
+20/01/2026 entrada Mensalidade                                                     R$ 260,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                       Borges           17:47
+
+about:blank                                                                                                                                                    5/13
+18/03/2026, 18:55                                                               Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                   Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Ana Clara
+20/01/2026 entrada Mensalidade                                                  R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:47
+
+20/01/2026 entrada Mensalidade Mensalidade Thais                                R$ 120,00 Debito Nao       A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:47
+
+20/01/2026 entrada Mensalidade Mensalidade Solange                              R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:47
+
+19/01/2026 entrada Matricula           Matricula    Simone                      R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:33
+
+19/01/2026 entrada Mensalidade Mensalidade Jaine                                R$ 150,00 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:33
+
+19/01/2026 entrada Matricula           Matricula    Jaine                       R$ 50,00 Dinheiro Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:32
+
+19/01/2026 entrada Matricula           Matricula    Maria Eduarda               R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:32
+
+19/01/2026 entrada Matricula           Matricula    Ana Luyza                   R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:32
+
+19/01/2026 entrada Mensalidade Mensalidade Camila                               R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:32
+
+19/01/2026 entrada Mensalidade Mensalidade Raquel                               R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:31
+
+17/01/2026 entrada Matricula           Matricula    Sarah                       R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:26
+
+17/01/2026 entrada Mensalidade Mensalidade Jacqueline                           R$ 200,00 Pix         Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:26
+
+17/01/2026 entrada Mensalidade Mensalidade Romario                              R$ 130,00 Credito Nao      A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:26
+
+16/01/2026 saida   Saida               Saida        Compra Material de Limpeza  R$ 153,86 Dinheiro Nao     A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:34
+
+16/01/2026 entrada Matricula           Matricula    Sther                       R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   18/03/2026
+                                                                                                                    Borges           17:24
+
+about:blank                                                                                                                                                 6/13
+18/03/2026, 18:55                                                        Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao            Valor  Forma          Parcelado Parcela Colaborador          Criado em
+                                       Mensalidade
+16/01/2026 entrada Mensalidade         Saida        Maria das Graças     R$ 130,00 Dinheiro Nao              A vista  Kaio Rodrigues  18/03/2026
+                                       Matricula                                                                      Borges          17:23
+                                       Mensalidade
+15/01/2026 saida   Saida               Matricula    Tinta de Impressora  R$ 140,00 Dinheiro Nao              A vista  Kaio Rodrigues  18/03/2026
+                                       Mensalidade                                                                    Borges          17:21
+                                       Mensalidade
+15/01/2026 entrada Matricula           Matricula    Thaise               R$ 50,00 Pix          Nao           A vista  Kaio Rodrigues  18/03/2026
+                                       Saida                                                                          Borges          17:21
+                                       Mensalidade
+15/01/2026 entrada Mensalidade         Mensalidade  Kennedy              R$ 150,00 Credito Nao               A vista  Kaio Rodrigues  18/03/2026
+                                       Mensalidade                                                                    Borges          17:21
+                                       Mensalidade
+15/01/2026 entrada Matricula           Matricula    Kennedy              R$ 50,00 Credito Nao                A vista  Kaio Rodrigues  18/03/2026
+                                       Mensalidade                                                                    Borges          17:20
+
+15/01/2026 entrada Mensalidade                      Carina               R$ 130,00 Pix         Nao           A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:20
+
+15/01/2026 entrada Mensalidade                      Kemilli              R$ 100,00 Pix         Nao           A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:20
+
+14/01/2026 entrada Matricula                        Uelton               R$ 50,00 Pix          Nao           A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          18:40
+
+14/01/2026 saida   Saida                            Compra de Material de Escritorio R$ 121,00 Dinheiro Nao  A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:19
+
+14/01/2026 entrada Mensalidade                      Uelton               R$ 340,00 Pix         Nao           A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:19
+
+14/01/2026 entrada Mensalidade                      Ingrid               R$ 130,00 Dinheiro Nao              A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:18
+
+14/01/2026 entrada Mensalidade                      Tauane               R$ 130,00 Dinheiro Nao              A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:18
+
+14/01/2026 entrada Mensalidade                      Lindiana             R$ 130,00 Pix         Nao           A vista  Kaio Rodrigues  18/03/2026
+                                                                                                                      Borges          17:17
+
+13/01/2026 entrada Matricula                        Jualiana             R$ 50,00 Pix          Nao           A vista  Kaio Rodrigues  17/03/2026
+                                                                                                                      Borges          20:07
+
+13/01/2026 entrada Mensalidade                      Ana Vitoria          R$ 260,00 Pix         Nao           A vista  Kaio Rodrigues  17/03/2026
+                                                                                                                      Borges          20:07
+
+about:blank                                                                                                                                                  7/13
+18/03/2026, 18:55                                                                  Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                      Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Saulo
+13/01/2026 entrada Mensalidade         Mensalidade  Maiane                         R$ 22,00 Dinheiro Nao      A vista  Kaio Rodrigues   17/03/2026
+                                       Matricula    Thailany                                                           Borges           20:07
+                                       Mensalidade  Andressa
+13/01/2026 entrada Mensalidade         Mensalidade  Cecilia                        R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade  Saulo                                                              Borges           20:07
+                                       Mensalidade  Valquiria
+13/01/2026 entrada Matricula           Saida        Fabricia                       R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade  Emylaine                                                           Borges           20:06
+                                       Saida        Compra de Tinta de Impressora
+13/01/2026 entrada Mensalidade         Matricula    Jaqueline                      R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Matricula    Luzinete                                                           Borges           20:06
+                                       Mensalidade  Estefany
+13/01/2026 entrada Mensalidade         Mensalidade  Álvaro                         R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade  Gerssica                                                           Borges           20:06
+
+13/01/2026 entrada Mensalidade                                                     R$ 108,00 Credito Nao      A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:06
+
+13/01/2026 entrada Mensalidade                                                     R$ 126,00 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:05
+
+13/01/2026 entrada Saida                                                           R$ 240,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:05
+
+12/01/2026 entrada Mensalidade                                                     R$ 130,00 Debito Nao       A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:04
+
+12/01/2026 saida   Saida                                                           R$ 140,00 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:02
+
+12/01/2026 entrada Matricula                                                       R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:01
+
+12/01/2026 entrada Matricula                                                       R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:01
+
+12/01/2026 entrada Mensalidade                                                     R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:01
+
+12/01/2026 entrada Mensalidade                                                     R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:01
+
+12/01/2026 entrada Mensalidade                                                     R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                       Borges           20:01
+
+about:blank                                                                                                                                                    8/13
+18/03/2026, 18:55                                                                   Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                       Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade
+12/01/2026 entrada Mensalidade         Mensalidade  Felipe                          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade                                                                      Borges           20:00
+                                       Matricula
+12/01/2026 entrada Mensalidade         Mensalidade  Nicolly                         R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Saida                                                                            Borges           20:00
+                                       Saida
+12/01/2026 entrada Mensalidade         Saida        Sofia                           R$ 120,00 Credito Nao      A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade                                                                      Borges           20:00
+                                       Mensalidade
+10/01/2026 entrada Matricula           Mensalidade  Thayla                          R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade                                                                      Borges           19:43
+                                       Mensalidade
+10/01/2026 entrada Mensalidade         Mensalidade  Milena                          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                       Mensalidade                                                                      Borges           19:43
+
+09/01/2026 saida   Saida                            Compra de Caixa de Papel A4     R$ 279,99 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:37
+
+09/01/2026 saida   Saida                            Compra e Parafuso para Cadeira  R$ 4,00 Dinheiro Nao       A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:37
+
+09/01/2026 saida   Saida                            Compra de Contra-Capa           R$ 59,98 Dinheiro Nao      A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:36
+
+09/01/2026 entrada Mensalidade                      Tainara                         R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:36
+
+09/01/2026 entrada Mensalidade                      Sandy                           R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:36
+
+09/01/2026 entrada Mensalidade                      Elizelma                        R$ 130,00 Credito Nao      A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:36
+
+09/01/2026 entrada Mensalidade                      Miguel                          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:35
+
+09/01/2026 entrada Mensalidade                      Ana Julia                       R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:35
+
+09/01/2026 entrada Mensalidade                      Rian                            R$ 160,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:35
+
+09/01/2026 entrada Mensalidade                      Adriel                          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                                        Borges           19:35
+
+about:blank                                                                                                                                                     9/13
+18/03/2026, 18:55                                                              Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao                  Valor  Forma          Parcelado Parcela Colaborador     Criado em
+                                       Mensalidade
+09/01/2026 entrada Mensalidade         Mensalidade  Gabrielly                  R$ 126,00 Dinheiro Nao         A vista  Kaio Rodrigues  17/03/2026
+                                       Mensalidade                                                                     Borges          19:34
+                                       Mensalidade
+08/01/2026 entrada Mensalidade         Mensalidade  Emily                      R$ 130,00 Pix         Nao      A vista  Kaio Rodrigues  17/03/2026
+                                       Mensalidade                                                                     Borges          18:44
+                                       Mensalidade
+08/01/2026 entrada Mensalidade         Mensalidade  Roberio                    R$ 130,00 Pix         Nao      A vista  Kaio Rodrigues  17/03/2026
+                                       Mensalidade                                                                     Borges          18:44
+                                       Mensalidade
+08/01/2026 entrada Mensalidade         Mensalidade  Francisca                  R$ 130,00 Pix         Nao      A vista  Kaio Rodrigues  17/03/2026
+                                       Saida                                                                           Borges          18:44
+                                       Saida
+08/01/2026 entrada Mensalidade         Saida        Rafaela                    R$ 260,00 Credito Nao          A vista  Kaio Rodrigues  17/03/2026
+                                       Saida                                                                           Borges          18:44
+
+08/01/2026 entrada Mensalidade                      Leticia                    R$ 130,00 Dinheiro Nao         A vista  Kaio Rodrigues  17/03/2026
+                                                                                                                       Borges          18:43
+
+08/01/2026 entrada Mensalidade                      Mateus                     R$ 130,00 Pix         Nao      A vista  Kaio Rodrigues  17/03/2026
+                                                                                                                       Borges          18:43
+
+08/01/2026 entrada Mensalidade                      Iarle                      R$ 130,00 Pix         Nao      A vista Kaio Rodrigues   17/03/2026
+                                                                                                                                       18:43
+                                                                                                                       Borges
+                                                                                                                                       17/03/2026
+08/01/2026 entrada Mensalidade                      Luna                       R$ 120,00 Dinheiro Nao         A vista  Kaio Rodrigues  18:42
+                                                                                                                       Borges
+                                                                                                                                       17/03/2026
+08/01/2026 entrada Mensalidade                      Pablo                      R$ 120,00 Pix         Nao      A vista  Kaio Rodrigues  18:42
+                                                                                                                       Borges
+                                                                                                                                       17/03/2026
+08/01/2026 entrada Mensalidade                      Israel                     R$ 120,00 Pix         Nao      A vista  Kaio Rodrigues  18:42
+                                                                                                                       Borges
+                                                                                                                                       17/03/2026
+07/01/2026 saida   Saida                            compra de aromatizante de  R$ 46,80 Dinheiro Nao          A vista  Kaio Rodrigues  18:41
+                                                    ambientes                                                          Borges
+                                                                                                                                       17/03/2026
+07/01/2026 saida   Saida                            Material de Limpeza        R$ 112,81 Dinheiro Nao         A vista  Kaio Rodrigues  18:40
+                                                                                                                       Borges
+                                                                                                                                       17/03/2026
+07/01/2026 saida   Saida                            Compra de Café             R$ 48,70 Dinheiro Nao          A vista  Kaio Rodrigues  18:40
+                                                                                                                       Borges
+                                                                                                                                       17/03/2026
+07/01/2026 saida   Saida                            compra de tinta para a impressora R$ 140,00 Dinheiro Nao  A vista  Kaio Rodrigues  18:39
+                                                                                                                       Borges
+                                                                                                                                                            10/13
+about:blank
+18/03/2026, 18:55                                              Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao  Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Edislei
+07/01/2026 entrada Mensalidade                                 R$ 130,00 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:39
+
+07/01/2026 entrada Matricula           Matricula    Marjory    R$ 50,00 Pix          Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:39
+
+07/01/2026 entrada Mensalidade Mensalidade Ester               R$ 124,00 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:38
+
+07/01/2026 entrada Mensalidade Mensalidade Ester               R$ 6,00 Pix           Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:38
+
+07/01/2026 entrada Mensalidade Mensalidade Anna Caroliny       R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:38
+
+07/01/2026 entrada Mensalidade Mensalidade Claudiodata         R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:38
+
+07/01/2026 entrada Mensalidade Mensalidade Cleuzaline          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:37
+
+07/01/2026 entrada Mensalidade Mensalidade Marirês             R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:37
+
+07/01/2026 entrada Mensalidade Mensalidade Cecilia             R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:37
+
+07/01/2026 entrada Mensalidade Mensalidade Joyce               R$ 100,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:37
+
+07/01/2026 entrada Mensalidade Mensalidade Vitoria             R$ 100,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:37
+
+06/01/2026 entrada Mensalidade Mensalidade Ádla Bruna          R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:28
+
+06/01/2026 entrada Mensalidade Mensalidade Vamare              R$ 10,00 Dinheiro Nao      A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:28
+
+06/01/2026 entrada Mensalidade Mensalidade Eliandro            R$ 130,00 Debito Nao       A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:28
+
+06/01/2026 entrada Mensalidade Mensalidade Mariana             R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:27
+
+about:blank                                                                                                                               11/13
+18/03/2026, 18:55                                              Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao  Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  Barbara
+06/01/2026 entrada Mensalidade                                 R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:27
+
+06/01/2026 entrada Mensalidade Mensalidade Raiane              R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:27
+
+06/01/2026 entrada Mensalidade Mensalidade Vamare              R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:27
+
+06/01/2026 entrada Mensalidade Mensalidade Clara Carvalho      R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:26
+
+06/01/2026 entrada Mensalidade Mensalidade Talide              R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:26
+
+06/01/2026 entrada Mensalidade Mensalidade Luiz Fernando       R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:26
+
+06/01/2026 entrada Mensalidade Mensalidade Mabia               R$ 260,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:26
+
+06/01/2026 entrada Mensalidade Mensalidade Clara               R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:25
+
+06/01/2026 entrada Mensalidade Mensalidade Deisiane            R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:25
+
+06/01/2026 entrada Mensalidade Mensalidade Dermison            R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:24
+
+06/01/2026 entrada Mensalidade Mensalidade Kemeron             R$ 130,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:24
+
+06/01/2026 entrada Mensalidade Mensalidade Maiane              R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:23
+
+06/01/2026 entrada Mensalidade Mensalidade Chaiene             R$ 120,00 Dinheiro Nao     A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:23
+
+06/01/2026 entrada Mensalidade Mensalidade Thais               R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:23
+
+06/01/2026 entrada Mensalidade Mensalidade Talita              R$ 120,00 Pix         Nao  A vista  Kaio Rodrigues   17/03/2026
+                                                                                                   Borges           18:23
+
+about:blank                                                                                                                              12/13
+18/03/2026, 18:55                                              Relatorio Financeiro
+
+Data               Natureza Categoria  Tipo         Descricao  Valor  Forma          Parcelado Parcela Colaborador  Criado em
+                                       Mensalidade  HIan
+06/01/2026 entrada Mensalidade                                 R$ 120,00 Pix         Nao  A vista Kaio Rodrigues    17/03/2026
+                                                                                                                    18:22
+                                                                                          Borges
+                                                                                                                    17/03/2026
+06/01/2026 entrada Mensalidade Mensalidade Railla              R$ 100,00 Pix         Nao  A vista Kaio Rodrigues    18:22
+
+                                                                                          Borges
+
+about:blank                                                                                                                     13/13
+

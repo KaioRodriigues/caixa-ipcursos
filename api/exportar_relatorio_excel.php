@@ -17,7 +17,7 @@ function moedaRelatorio(float $valor): string
 }
 
 $modo = (string)($_GET['modo'] ?? 'detalhado');
-$modo = in_array($modo, ['detalhado', 'resumido'], true) ? $modo : 'detalhado';
+$modo = in_array($modo, ['detalhado', 'resumido', 'financeiro', 'saidas_setor', 'saidas_categoria'], true) ? $modo : 'detalhado';
 $relatorio = relatorioFinanceiroCompleto($_GET);
 $filtros = $relatorio['filtros'];
 $resumo = $relatorio['resumo'];
@@ -50,7 +50,36 @@ echo '<td>' . h(moedaRelatorio((float)$resumo['formas']['deposito'])) . '</td>';
 echo '</tr>';
 echo '</table><br>';
 
-if ($modo === 'resumido') {
+if ($modo === 'financeiro') {
+    $modo = 'detalhado';
+}
+
+if ($modo === 'saidas_setor') {
+    echo '<table border="1" cellspacing="0" cellpadding="6">';
+    echo '<tr><th colspan="3">Saidas por Setor</th></tr>';
+    echo '<tr><th>Setor</th><th>Total</th><th>Quantidade</th></tr>';
+    foreach ($relatorio['saidas_por_setor'] as $row) {
+        echo '<tr>';
+        echo '<td>' . h((string)$row['setor']) . '</td>';
+        echo '<td>' . h(moedaRelatorio((float)$row['total'])) . '</td>';
+        echo '<td>' . (int)$row['quantidade'] . '</td>';
+        echo '</tr>';
+    }
+    echo '</table>';
+} elseif ($modo === 'saidas_categoria') {
+    echo '<table border="1" cellspacing="0" cellpadding="6">';
+    echo '<tr><th colspan="4">Saidas por Categoria</th></tr>';
+    echo '<tr><th>Categoria</th><th>Setor</th><th>Total</th><th>Quantidade</th></tr>';
+    foreach ($relatorio['saidas_por_categoria'] as $row) {
+        echo '<tr>';
+        echo '<td>' . h((string)$row['categoria']) . '</td>';
+        echo '<td>' . h((string)$row['setor']) . '</td>';
+        echo '<td>' . h(moedaRelatorio((float)$row['total'])) . '</td>';
+        echo '<td>' . (int)$row['quantidade'] . '</td>';
+        echo '</tr>';
+    }
+    echo '</table>';
+} elseif ($modo === 'resumido') {
     echo '<table border="1" cellspacing="0" cellpadding="6">';
     echo '<tr><th colspan="5">Resumo por Colaborador</th></tr>';
     echo '<tr><th>Colaborador</th><th>Entradas</th><th>Saidas</th><th>Saldo</th><th>Quantidade</th></tr>';

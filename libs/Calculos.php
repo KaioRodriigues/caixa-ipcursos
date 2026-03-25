@@ -13,7 +13,8 @@ class Calculos
     public static function gerarParcelas(
         string $dataBase,
         float $valorTotal,
-        int $totalParcelas
+        int $totalParcelas,
+        int $mesesCarencia = 0
     ): array {
         $parcelas = [];
         $valorBase = round($valorTotal / $totalParcelas, 2);
@@ -21,7 +22,7 @@ class Calculos
 
         for ($i = 1; $i <= $totalParcelas; $i++) {
             $data = (new DateTimeImmutable($dataBase))
-                ->modify('+' . ($i - 1) . ' month')
+                ->modify('+' . ($mesesCarencia + $i - 1) . ' month')
                 ->format('Y-m-d');
 
             $valorParcela = ($i === $totalParcelas)
@@ -39,6 +40,16 @@ class Calculos
         }
 
         return $parcelas;
+    }
+
+    /**
+     * Calcula a data de recebimento do credito a vista no mesmo dia do mes seguinte.
+     */
+    public static function dataRecebimentoCreditoAvista(string $dataBase): string
+    {
+        return (new DateTimeImmutable($dataBase))
+            ->modify('+1 month')
+            ->format('Y-m-d');
     }
 
     /**

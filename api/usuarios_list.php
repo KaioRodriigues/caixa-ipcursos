@@ -7,4 +7,9 @@ adminUserOrFail();
 
 $pdo = db();
 $stmt = $pdo->query("SELECT id, nome, email, perfil, ativo, forcar_troca_senha, criado_em FROM usuarios ORDER BY nome");
-jsonResponse(['ok' => true, 'usuarios' => $stmt->fetchAll()]);
+$usuarios = array_map(static function (array $item): array {
+    $item['usuario'] = (string)($item['email'] ?? '');
+    return $item;
+}, $stmt->fetchAll());
+
+jsonResponse(['ok' => true, 'usuarios' => $usuarios]);
